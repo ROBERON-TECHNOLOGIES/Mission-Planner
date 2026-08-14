@@ -1,0 +1,35 @@
+{
+  "name": "missing-manual",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node --env-file=.env server/index.js",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "node --test test/validation.test.js test/learning-foundation.test.js",
+    "typecheck": "node --check server/index.js && node --check server/validation.js && node --check server/mongodb.js && node --check server/db/mongoFoundation.js && node --check server/repositories/mongoUtils.js && node --check server/repositories/usersRepository.js && node --check server/repositories/learningRepository.js && node --check server/services/accessService.js && node --check server/services/learningService.js && node --check server/seed-demo-lesson.js",
+    "mongo:setup": "node --env-file=.env server/setup-mongodb.js",
+    "mongo:test": "node --env-file=.env server/test-mongodb.js",
+    "mongo:seed:journey": "node --env-file=.env server/seed-drone-journey.js",
+    "mongo:seed:assessment": "node --env-file=.env server/seed-assessment.js",
+    "mongo:seed:demo-lesson": "node --env-file=.env server/seed-demo-lesson.js"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.0",
+    "mongodb": "^7.5.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "oxlint": "^1.75.0",
+    "vite": "^8.2.0"
+  }
+}
